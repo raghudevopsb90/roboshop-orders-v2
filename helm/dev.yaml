@@ -11,15 +11,6 @@ envFrom:
 ports:
   - name: http
     containerPort: 8007
-initContainers:
-  - name: wait-for-dependencies
-    image: busybox:1.36
-    command:
-      - sh
-      - -c
-      - |
-        until nc -z mongodb 27017; do echo waiting for mongodb; sleep 2; done
-        until nc -z rabbitmq 5672; do echo waiting for rabbitmq; sleep 2; done
 readinessProbe:
   httpGet:
     path: /health
@@ -51,10 +42,12 @@ configMaps:
   - name: orders
     data:
       PORT: "8007"
-      MONGO_URL: mongodb://mongodb:27017/orders
-      AMQP_HOST: rabbitmq
+      MONGO_URL: mongodb://roboshop:RoboShop12345@rb-docdb.cluster-cmscnppwjzuf.us-east-1.docdb.amazonaws.com:27017/orders?tls=true&replicaSet=rs0&readPreference=secondaryPreferred&retryWrites=false&authSource=admin
+      AMQP_HOST: b-e263f7ea-54bf-4e38-9475-53fe92f76aa0.mq.us-east-1.on.aws
+      AMQP_PORT: "5671"
+      AMQP_SSL: "true"
       AMQP_USER: roboshop
-      AMQP_PASS: roboshop
+      AMQP_PASS: RoboShop12345
       NOTIFICATION_URL: http://notification:8008
       SHIPPING_URL: http://shipping:8004
       JAVA_TOOL_OPTIONS: "-Xms128m -Xmx384m"

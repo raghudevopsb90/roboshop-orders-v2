@@ -8,7 +8,7 @@ on:
 
 jobs:
   pipeline:
-    uses: raghudevopsb90/github-actions-resue/.github/workflows/pipeline.yml@main
+    uses: raghudevopsb90/github-actions-resue/.github/workflows/pipeline-v2.yml@main
     with:
       component: orders
       language: java
