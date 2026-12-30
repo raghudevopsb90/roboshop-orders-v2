@@ -1,0 +1,30 @@
+name: deploy-dev
+
+on:
+  workflow_dispatch:
+
+env:
+  COMPONENT: orders
+
+jobs:
+  deploy-dev:
+    name: Deploy to dev
+    runs-on: roboshop
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Add Helm chart repo
+        run: |
+          helm repo add roboshop s3://rdb90-helm/ --force-update
+          helm repo update
+
+      - name: Configure EKS access
+        run: aws eks update-kubeconfig --name roboshop-dev-eks
+
+      - name: Deploy to dev
+        run: |
+          helm upgrade -i ${{ env.COMPONENT }} roboshop/roboshop \
+            --namespace roboshop \
+            --create-namespace \
+            -f helm/dev.yaml \
+            --set image.tag=${GITHUB_SHA}
