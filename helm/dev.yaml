@@ -43,7 +43,7 @@ configMaps:
     data:
       PORT: "8007"
       MONGO_URL: mongodb://roboshop:RoboShop12345@rb-docdb.cluster-cmscnppwjzuf.us-east-1.docdb.amazonaws.com:27017/orders?tls=true&replicaSet=rs0&readPreference=secondaryPreferred&retryWrites=false&authSource=admin
-      AMQP_HOST: b-e263f7ea-54bf-4e38-9475-53fe92f76aa0.mq.us-east-1.on.aws
+      AMQP_HOST: b-f6530f76-2c16-40c8-8ad1-a38af7012dff.mq.us-east-1.on.aws
       AMQP_PORT: "5671"
       AMQP_SSL: "true"
       AMQP_USER: roboshop
