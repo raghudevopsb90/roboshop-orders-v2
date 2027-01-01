@@ -38,6 +38,8 @@ service:
     - name: http
       port: 8007
       targetPort: http
+serviceMonitor:
+  enabled: true
 configMaps:
   - name: orders
     data:

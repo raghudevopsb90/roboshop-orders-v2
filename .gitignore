@@ -1,0 +1,10 @@
+# Maven build output
+target/
+*.class
+*.log
+
+# Local settings, editor and OS files
+.env
+.idea/
+.vscode/
+.DS_Store
